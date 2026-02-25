@@ -1,0 +1,54 @@
+### Obtener todas las tareas
+GET http://127.0.0.1:8000/api/tareas/
+ 
+### Crear una nueva tarea(POST)
+POST http://127.0.0.1:8000/api/tareas/
+Content-Type: application/json
+
+{
+    "titulo": "Mi Segunda API",
+    "descripcion": "Segunda vez que se crea una tarea",
+    "estado": "Pendiente"
+}
+
+### Actualizar una Tarea(PUT)
+PUT http://127.0.0.1:8000/api/tareas/j4ATvPBgUtDnpKpIXHTw/
+Content-Type: application/json
+
+{
+    "titulo": "Mi Primera API actualizada",
+    "descripcion": "Editando la tarea con PUT",
+    "estado": "Completada"
+}   
+
+### Borrar una tarea(DELETE)
+DELETE http://127.0.0.1:8000/api/tareas/sIkfjLjnZSMjNTpBDdMX/
+
+### 1. Registrar un nuevo usuario (POST)
+
+POST http://127.0.0.1:8000/api/auth/registro/
+Content-Type: application/json
+
+{
+    "email" : "aprendiz2@gmail.com",
+    "password" : "123456"
+}
+
+### 2. Iniciar Sesion para conseguir el Token (POST)
+POST http://127.0.0.1:8000/api/auth/login/ 
+Content-Type: application/json
+
+{
+    "email" : "aprendiz2@gmail.com",
+    "password" : "123456"
+}
+
+### 3. Crear una tarea USANDO EL TOKEN (POST)
+POST http://127.0.0.1:8000/api/tareas/ 
+Content-Type: application/json
+Authorization:  Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjJjMjdhZmY1YzlkNGU1MzVkNWRjMmMwNWM1YTE2N2FlMmY1NjgxYzIiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcHJveWVjdG9hcGktMjRhYTIiLCJhdWQiOiJwcm95ZWN0b2FwaS0yNGFhMiIsImF1dGhfdGltZSI6MTc3MjAzNzMzMiwidXNlcl9pZCI6IkEwVFJ1ZlVmTTdaeFNQTThFaFg2aHRzdkJsaTIiLCJzdWIiOiJBMFRSdWZVZk03WnhTUE04RWhYNmh0c3ZCbGkyIiwiaWF0IjoxNzcyMDM3MzMyLCJleHAiOjE3NzIwNDA5MzIsImVtYWlsIjoiYXByZW5kaXoyQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJhcHJlbmRpejJAZ21haWwuY29tIl19LCJzaWduX2luX3Byb3ZpZGVyIjoicGFzc3dvcmQifX0.gLkVeOhKrYc2Y2btpceCThlSHK9kWzQYtNxZJRlfhJVmU9AhYyUmFGc5pWc-WWhai89Wa-qGNZKBTc3dBkwfFCTaSyPa5w-KoFPqLWC0L2oTWoX3pQ5bOUmPGL8bsBEzr1HEI14bqmeWcfcWUM6Ff4NgEqO97kPR1iq4ZvfG4M9CLiRNhb9P67Fo37XXOm-LZJjwiPtvH8V3wcbP0bL7YHuGHTCdaTMa8GqHQAKElCeXmClfWz8gLk_2Dl2YntG4tW8ZcqLmSbXehxjYk5BBpkhH6mCLGB8VWahgxJRtcr57qXH2sblD6slrObUyJRYf3TaMh6TfvqrBJ4QMTNh2Cw
+
+{
+    "titulo" : "Tarea con API Segura",
+    "descripcion" : "Mi primera tarea usando JWT de Firebase"
+}
