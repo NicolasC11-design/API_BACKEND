@@ -68,7 +68,7 @@ class LoginAPIView(APIView):
             data = response.json()
 
             if response.status_code == 200:
-                return Response({"m ensaje": "Login Exitoso", "token": data['idToken'], "uid": data['localId']}, status=status.HTTP_200_OK)
+                return Response({"mensaje": "Login Exitoso", "token": data['idToken'], "uid": data['localId']}, status=status.HTTP_200_OK)
             else:
                 error_msg = data.get('Error', {}).get('message', 'Error Desconocido')
                 return Response({"Error": "Error de conexion"}, status=status.HTTP_401_UNAUTHORIZED)
